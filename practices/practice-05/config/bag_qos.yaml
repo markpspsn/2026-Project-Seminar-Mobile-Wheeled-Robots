@@ -1,0 +1,10 @@
+/tf_static:
+  durability: transient_local
+  history: keep_last
+  depth: 10
+  reliability: reliable
+/map:
+  durability: transient_local
+  history: keep_last
+  depth: 10
+  reliability: reliable
