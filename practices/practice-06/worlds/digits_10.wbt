@@ -1,0 +1,93 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BrushedAluminium.proto"
+EXTERNPROTO "../protos/TurtleBot3Burger.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotis/protos/RobotisLds01.proto"
+EXTERNPROTO "../protos/DigitOne.proto"
+EXTERNPROTO "../protos/DigitZero.proto"
+
+WorldInfo {
+  randomSeed 10
+  coordinateSystem "ENU"
+}
+Viewpoint {
+  orientation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.0943951023931953
+  position 0 0 11
+  fieldOfView 1
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+
+# Same floor and wall geometry as the Practice 5 RectangleArena.
+Floor {
+  size 6 6
+  tileSize 0.7 0.7
+  appearance Parquetry { type "chequered" }
+}
+DEF WALL_EAST SolidBox {
+  name "east wall"
+  translation 3.015 0 0.25
+  size 0.03 6 0.5
+  appearance BrushedAluminium {}
+}
+DEF WALL_WEST SolidBox {
+  name "west wall"
+  translation -3.015 0 0.25
+  size 0.03 6 0.5
+  appearance BrushedAluminium {}
+}
+DEF WALL_NORTH SolidBox {
+  name "north wall"
+  translation 0 3.015 0.25
+  size 6.06 0.03 0.5
+  appearance BrushedAluminium {}
+}
+DEF WALL_SOUTH SolidBox {
+  name "south wall"
+  translation 0 -3.015 0.25
+  size 6.06 0.03 0.5
+  appearance BrushedAluminium {}
+}
+
+DEF TURTLEBOT TurtleBot3Burger {
+  translation -0.32 -1.69 0
+  rotation 0 0 1 0
+  encoderNoise 0
+  controller "<extern>"
+  controllerArgs [ "" ]
+  extensionSlot [
+    Solid {
+      name "imu_link"
+    }
+    GPS {
+    }
+    InertialUnit {
+      name "inertial_unit"
+    }
+    RobotisLds01 {
+    }
+  ]
+}
+
+Robot {
+  name "ground_truth_supervisor"
+  controller "<extern>"
+  supervisor TRUE
+}
+
+DEF DIGIT_ONE DigitOne {
+  translation -0.9 0 0
+  name "digit_one"
+}
+
+DEF DIGIT_ZERO DigitZero {
+  translation 0.9 0 0
+  name "digit_zero"
+}
