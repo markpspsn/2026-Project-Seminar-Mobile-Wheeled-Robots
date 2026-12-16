@@ -1,0 +1,96 @@
+{
+  "route": {
+    "radius_m": 0.25,
+    "time_limit_s": 120.0,
+    "poses": [
+      [
+        0.4,
+        -1.28,
+        0.0
+      ],
+      [
+        1.2,
+        -1.28,
+        0.0
+      ],
+      [
+        1.82,
+        -0.56,
+        0.0
+      ],
+      [
+        1.82,
+        0.62,
+        0.0
+      ],
+      [
+        1.1,
+        1.28,
+        0.0
+      ],
+      [
+        -1.07,
+        1.27,
+        0.0
+      ],
+      [
+        -1.67,
+        0.6,
+        0.0
+      ],
+      [
+        -1.66,
+        -0.62,
+        0.0
+      ],
+      [
+        -1.02,
+        -1.28,
+        0.0
+      ],
+      [
+        -0.32,
+        -1.29,
+        0.0
+      ]
+    ]
+  },
+  "mode": "realtime",
+  "success": false,
+  "failure": null,
+  "action_status": 4,
+  "action_error_code": 0,
+  "initial_amcl": [
+    -0.3200000000000072,
+    -1.6900000000000681,
+    0.0
+  ],
+  "initial_gt": [
+    -0.319999999596393,
+    -1.69000000052059,
+    4.4947634010632635e-08
+  ],
+  "start_ns": 2240000000,
+  "end_ns": 104544000000,
+  "action_error": "",
+  "duration_s": 102.304,
+  "reached_s": [
+    4.704,
+    10.72,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "final_error_m": 0.3071264406783651,
+  "ground_truth_samples": 3198,
+  "contact_samples": 3198,
+  "contact_steps": 0,
+  "max_sample_gap_s": 0.032000001,
+  "missing_sample_pairs": 0,
+  "complete_samples": true
+}
